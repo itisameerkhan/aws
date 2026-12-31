@@ -184,3 +184,124 @@ Using an Application Load Balancer instead of a Classic Load Balancer has the fo
 - Container & ECS Support: Integrate with ECS effortlessly by automatically allocating ports and managing container tasks.
 - Independent Health Checks: Scale and monitor individual services using target group-specific health checks and metrics.
 - Better Logging & Performance: Get full, compressed logs and benefit from better overall load balancer efficiency.
+
+---
+
+## ⭐ APPLICATION LOAD BALANCER (hands on)
+
+![demo](../ASSETS/demo64.png)
+
+### ⚡ CREATE 2 EC2 INSTANCES
+
+![de](../ASSETS/demo56.png)
+
+### ⚡ CREATE TARGET GROUPS 
+
+A **Target Group** is a collection of EC2 instances running the same application. The Application Load Balancer uses it to distribute incoming requests across those instances and send traffic only to healthy instances.
+
+![demo](../ASSETS/demo57.png)
+
+We select **Instances** because our application is running on EC2 instances, and we want the load balancer to distribute traffic across those EC2 servers.
+
+![demo](../ASSETS/demo58.png)
+
+#### **Protocol: HTTP**
+
+We select **HTTP** because our Node.js application communicates with the load balancer using HTTP.
+
+#### **Port: 8080**
+
+We select **8080** because our Node.js backend application is listening on port 8080 and receives requests there.
+
+#### **IP address type: IPv4**
+
+We select **IPv4** because our EC2 instances use private IPv4 addresses for communication within the VPC.
+
+![demo](../ASSETS/demo59.png)
+
+#### **VPC**
+
+We select the **same VPC** where our EC2 instances are running so the target group can communicate with those instances through the private network.
+
+#### **Protocol version: HTTP1**
+
+We select **HTTP1** because our Node.js Express application uses standard HTTP/1.1 communication.
+
+**Why not HTTP2 or gRPC?**\
+Our application doesn't require HTTP/2-specific or gRPC communication, so HTTP1 is sufficient.
+
+![demo](../ASSETS/demo60.png)
+
+#### **Health check protocol: HTTP**
+
+We select **HTTP** because our Node.js application accepts HTTP requests, and the load balancer uses HTTP to check whether the EC2 instances are working.
+
+#### **Health check path:&#x20;**`/`
+
+We select `/` because our backend has a root endpoint that returns a successful response when the application is running.
+
+**Purpose:** The ALB periodically sends requests to `/` on each EC2 instance. If an instance responds successfully, it is marked **Healthy**; otherwise, it can be marked **Unhealthy**.
+
+![demo](../ASSETS/demo61.png)
+
+#### **Register targets**
+
+Here we select the EC2 instances that will receive traffic from the Application Load Balancer.
+
+- **stayeasy-1:** First EC2 instance running our User application.
+- **stayeasy-2:** Second EC2 instance running the same User application.
+
+We select both instances because we want the ALB to distribute incoming requests across both servers.
+
+**Port:&#x20;**`8080` — Both applications listen on port 8080.
+
+###  ⚡LOAD BALANCERS
+
+
+We use an **Application Load Balancer** to distribute incoming application traffic across multiple EC2 instances, preventing one server from handling all requests.
+
+It also performs health checks and sends traffic only to healthy instances, improving **availability, reliability, and scalability**.
+
+![demo](../ASSETS/demo62.png)
+
+#### **Application Load Balancer – Basic Configuration**
+
+**1. Load balancer name:** `stayeasy-loadbalancer`
+
+A unique name used to identify the load balancer in AWS.
+
+**2. Scheme: Internet-facing**
+
+We select this because we want users to access our application over the internet using the ALB's public DNS.
+
+**3. IP address type: IPv4**
+
+We select IPv4 because our EC2 instances communicate using IPv4 addresses.
+
+![demo](../ASSETS/demo63.png)
+
+#### **Listeners and Routing**
+
+**1. Protocol: HTTP**
+
+We select HTTP because users will communicate with our Application Load Balancer using HTTP requests.
+
+**2. Port: 80**
+
+We select port 80 because it is the standard port for HTTP traffic coming from users' web browsers.
+
+**3. Routing action: Forward to target groups**
+
+We select this because we want the ALB to forward incoming requests to our registered EC2 instances through the target group.
+
+**4. Target group:&#x20;**`stayeasy-targetgroup`
+
+We select this target group because it contains our two EC2 instances running the same StayEasy User application.
+
+**5. Weight: 1 (100%)**
+
+We set the weight to 1 because this is the only target group receiving traffic. It receives 100% of the requests.
+
+**6. Target group stickiness: Disabled**
+
+We keep stickiness disabled because we want the ALB to distribute requests across both healthy EC2 instances instead of keeping a user's requests tied to one target group.
