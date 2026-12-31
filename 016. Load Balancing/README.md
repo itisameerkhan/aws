@@ -7,7 +7,7 @@ AWS Elastic Load Balancing (ELB) distributes incoming application traffic automa
 ### ⚡ AWS Load Balancer Types
 There are four AWS load balancer types supported:
 
-- AWS Classic Load Balancer
+- AWS Classic Load Balancer [outdated]
 
 - AWS Network Load Balancer (NLB)
 - AWS Application Load Balancer (ALB)
@@ -17,4 +17,32 @@ There are four AWS load balancer types supported:
 > [!NOTE]
 > The previous-generation AWS classic type of load balancer is now only recommended where users have instances running on an EC2-Classic network. For all other users, AWS Classic Load Balancer features can be replaced by either AWS Network Load Balancer (NLB) or AWS Application Load Balancer (ALB).
 
-
+| Feature                              | Application Load Balancer (ALB) | Network Load Balancer (NLB) | Classic Load Balancer (CLB) |
+| ------------------------------------ | ------------------------------- | --------------------------- | --------------------------- |
+| Protocols                            | HTTP, HTTPS                     | TCP                         | TCP, SSL, HTTP, HTTPS       |
+| Platforms                            | VPC                             | VPC                         | EC2-Classic, VPC            |
+| Health checks                        | ✅                               | ✅                           | ✅                           |
+| CloudWatch metrics                   | ✅                               | ✅                           | ✅                           |
+| Logging                              | ✅                               | ✅                           | ✅                           |
+| Zonal fail-over                      | ✅                               | ✅                           | ✅                           |
+| Connection draining                  | ✅                               | ✅                           | ✅                           |
+| Multiple ports on same instance      | ✅                               | ✅                           | ✅                           |
+| WebSockets                           | ✅                               | ✅                           | ❌                           |
+| IP addresses as targets              | ✅                               | ✅                           | ❌                           |
+| Load balancer deletion protection    | ✅                               | ✅                           | ❌                           |
+| Path-based routing                   | ✅                               | ❌                           | ❌                           |
+| Host-based routing                   | ✅                               | ❌                           | ❌                           |
+| Native HTTP/2                        | ✅                               | ❌                           | ❌                           |
+| Configurable idle connection timeout | ✅                               | ❌                           | ✅                           |
+| Cross-zone load balancing            | ✅                               | ✅                           | ✅                           |
+| SSL offloading                       | ✅                               | ❌                           | ✅                           |
+| Server Name Indication (SNI)         | ✅                               | ❌                           | ❌                           |
+| Sticky sessions                      | ✅                               | ❌                           | ✅                           |
+| Back-end server encryption           | ✅                               | ❌                           | ✅                           |
+| Static IP                            | ❌                               | ✅                           | ❌                           |
+| Elastic IP address                   | ❌                               | ✅                           | ❌                           |
+| Preserve source IP address           | ❌                               | ✅                           | ❌                           |
+| Resource-based IAM permissions       | ✅                               | ✅                           | ✅                           |
+| Tag-based IAM permissions            | ✅                               | ✅                           | ❌                           |
+| Slow start                           | ✅                               | ❌                           | ❌                           |
+| User authentication                  | ✅                               | ❌                           | ❌                           |
