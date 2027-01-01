@@ -305,3 +305,4 @@ We set the weight to 1 because this is the only target group receiving traffic. 
 **6. Target group stickiness: Disabled**
 
 We keep stickiness disabled because we want the ALB to distribute requests across both healthy EC2 instances instead of keeping a user's requests tied to one target group.
+
