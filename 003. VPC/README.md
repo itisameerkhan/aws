@@ -49,6 +49,23 @@ IP_address/Subnet_prefix_length
 
 `192.168.1.0/24`: This denotes an IP address where the first 24 bits are used for the network part, and the remaining 8 bits are used for host addresses.
 
+> [!NOTE]
+> AWS allows us to use public and private IPv4 address ranges when creating a VPC, provided they meet AWS requirements. However, using public IP ranges inside a VPC is not recommended because it can cause routing conflicts when accessing the internet. Therefore, it is better to use private IP address ranges such as `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16` when creating a VPC.
+
+### ⚡**AWS Reserved IP Addresses**
+
+AWS automatically reserves 5 IP addresses in every IPv4 subnet. We cannot assign these addresses to our resources.
+
+For example, consider the subnet `10.0.1.0/24`.
+
+| IP address   | Purpose                                            |
+| ------------ | -------------------------------------------------- |
+| `10.0.1.0`   | Identifies the network address.                    |
+| `10.0.1.1`   | Used by the AWS VPC router.                        |
+| `10.0.1.2`   | Used by the AWS DNS server.                        |
+| `10.0.1.3`   | Reserved by AWS for future use.                    |
+| `10.0.1.255` | Reserved by AWS as the last address in the subnet. |
+
 #### 💻 Example
 
 `10.0.0.0/24`: --> `10.0.0.0` to `10.0.0.255`
