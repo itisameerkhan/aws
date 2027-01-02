@@ -49,8 +49,6 @@ IP_address/Subnet_prefix_length
 
 `192.168.1.0/24`: This denotes an IP address where the first 24 bits are used for the network part, and the remaining 8 bits are used for host addresses.
 
-> [!NOTE]
-> AWS allows us to use public and private IPv4 address ranges when creating a VPC, provided they meet AWS requirements. However, using public IP ranges inside a VPC is not recommended because it can cause routing conflicts when accessing the internet. Therefore, it is better to use private IP address ranges such as `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16` when creating a VPC.
 
 ### ⚡**AWS Reserved IP Addresses**
 
@@ -253,3 +251,29 @@ A network address translation (NAT) gateway enables instances in a private subne
 A NAT gateway is a Network Address Translation (NAT) service. You can use a NAT gateway so that instances in a private subnet can connect to services outside your VPC but external services cannot initiate a connection with those instances.
 
 ---
+
+## 👁️ ONE MORE THING
+
+### ❓ Why do we use CIDR blocks starting with&#x20;**`10`**&#x20;in AWS VPC?**
+
+#### **1. Why do we commonly use&#x20;**`10.x.x.x`**?**
+
+We don't have to start a CIDR block with `10`. We commonly use it because `10.x.x.x` belongs to a reserved **private IPv4 address range**. These addresses are used for communication within private networks, such as AWS VPCs, home networks and company networks.
+
+#### **2. What are the private IPv4 address ranges?**
+
+IANA reserves three IPv4 address ranges for private networking. These addresses are not directly routable over the public internet.
+
+| Private IP range                  | CIDR block       |
+| --------------------------------- | ---------------- |
+| `10.0.0.0` – `10.255.255.255`     | `10.0.0.0/8`     |
+| `172.16.0.0` – `172.31.255.255`   | `172.16.0.0/12`  |
+| `192.168.0.0` – `192.168.255.255` | `192.168.0.0/16` |
+
+### **3. Why can't we use&#x20;**`1.2.3.4/24`**?**
+
+The IP address `1.2.3.4` does not belong to any of the reserved private IPv4 ranges. It belongs to the public IPv4 address space.
+
+If we use public IP ranges inside our VPC, it can create routing conflicts when communicating with real public IP addresses on the internet. Therefore, we generally use private IP ranges for VPC networking.
+
+--- 
